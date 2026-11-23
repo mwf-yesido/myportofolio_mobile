@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-// TODO: Impor drawer yang sudah dibuat sebelumnya
+import 'package:myportofolio_mobile/widgets/left_drawer.dart';
 
 class ExperienceFormPage extends StatefulWidget {
   const ExperienceFormPage({super.key});
@@ -13,7 +13,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
 
   String _experienceName = "";
   String _description = "";
-  String _category = "Part-time"; // default
+  String _category = "Part-Time"; // default
   String _experienceLink= "";
 
   final List<String> _categories = [
@@ -37,7 +37,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
         backgroundColor: Colors.indigo,
         foregroundColor: Colors.white,
       ),
-      // TODO: Tambahkan drawer yang sudah dibuat di sini
+      drawer: const LeftDrawer(),
       body: Form(
         key: _formKey,
         child: SingleChildScrollView(

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
-import 'package:myportofolio_mobile/screens/menu.dart';
 
 class ItemHomepage {
   final String name;
@@ -31,8 +30,9 @@ class ItemCard extends StatelessWidget {
               SnackBar(content: Text("Kamu telah menekan tombol ${item.name}!"))
             );
 
-          if (item.name == "Tambah Proyek") {
-            // TODO: Gunakan Navigator.push() untuk melakukan navigasi ke MaterialPageRoute yang mencakup ProjectFormPage
+          if (item.name == "Tambah Pengalaman") {
+            Navigator.push(context,
+              MaterialPageRoute(builder: (context) => const ExperienceFormPage()));
           }
         },
         child: Container(
