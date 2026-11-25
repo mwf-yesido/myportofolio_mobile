@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
+import 'package:myportofolio_mobile/services/auth_state.dart';
+import 'package:myportofolio_mobile/widgets/auth_guard.dart';
+import 'package:provider/provider.dart';
 
 class ItemHomepage {
   final String name;
@@ -16,13 +20,14 @@ class ItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isLoggedIn = context.watch<AuthState>().isLoggedIn;
     return Material(
       // Menggunakan warna sekunder dari skema tema aplikasi.
       color: item.color,
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         // Aksi ketika kartu ditekan oleh pengguna.
-        onTap: () {
+        onTap: () async {
           // Menampilkan SnackBar dengan pesan interaktif.
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
@@ -31,8 +36,22 @@ class ItemCard extends StatelessWidget {
             );
 
           if (item.name == "Tambah Pengalaman") {
+            final loggedIn = await ensureLoggedIn(context);
+            if (!loggedIn || !context.mounted) return;
+            
             Navigator.push(context,
               MaterialPageRoute(builder: (context) => const ExperienceFormPage()));
+          }
+
+          else if (item.name == "Logout") {
+            if(isLoggedIn){
+              await context.read<AuthState>().logout();
+            }
+          }
+
+          else if (item.name == "Lihat Pengalaman") {
+            Navigator.push(context,
+              MaterialPageRoute(builder: (context) => const ExperienceListScreen()));
           }
         },
         child: Container(

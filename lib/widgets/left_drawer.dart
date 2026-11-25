@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:myportofolio_mobile/screens/login_screen.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
+import 'package:myportofolio_mobile/services/auth_state.dart';
+import 'package:myportofolio_mobile/widgets/auth_guard.dart';
+import 'package:provider/provider.dart';
 
 class LeftDrawer extends StatelessWidget {
   const LeftDrawer({super.key});
-
+  
   @override
   Widget build(BuildContext context) {
+    final isLoggedIn = context.watch<AuthState>().isLoggedIn;
     return Drawer(
       child: ListView(
         children: [
@@ -53,14 +58,40 @@ class LeftDrawer extends StatelessWidget {
             leading: const Icon(Icons.add_circle_outline),
             title: const Text('Add Experience'),
             // Navigasi ke halaman tambah proyek
-            onTap: () {
+            onTap: () async {
+              final loggedIn = await ensureLoggedIn(context);
+
+              if (!loggedIn || !context.mounted) return;
+
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const ExperienceFormPage(),
+                ),
+              );
+            },
+          ),
+          if (isLoggedIn)
+            ListTile(
+              leading: const Icon(Icons.add_circle_outline),
+              title: const Text('Logout'),
+              onTap: () {
+                context.read<AuthState>().logout();
+              },
+            ),
+
+          if (!isLoggedIn)
+            ListTile(
+              leading: const Icon(Icons.add_circle_outline),
+              title: const Text('Login'),
+              onTap: () {
                 Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(
-                    builder: (context) => ExperienceFormPage(),
+                    builder: (context) => LoginScreen(),
                 ));
-            },
-          ),
+              },
+            ),
         ],
       ),
     );
