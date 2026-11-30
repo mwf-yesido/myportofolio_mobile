@@ -30,13 +30,13 @@ jobs:
           cache: true
       # TODO: Run `flutter pub get`, `dart run build_runner build --delete-conflicting-outputs`,
       # and `flutter build apk --release`
-      - run: `flutter pub get`
-      - run: `dart run build_runner build --delete-conflicting-outputs`
-      - run: `flutter build apk --release`
+      - run: flutter pub get
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - run: flutter build apk --release
       # (pass `--dart-define=API_BASE_URL=${{ vars.API_BASE_URL }}` if targeting a deployed backend)
       - if: vars.TARGET_ENV == 'deployed' && vars.API_BASE_URL != ''
-      - pass: `--dart-define=API_BASE_URL=${{ vars.API_BASE_URL }}`
+      - pass: --dart-define=API_BASE_URL=${{ vars.API_BASE_URL }}
       # TODO: Upload `build/app/outputs/flutter-apk/app-release.apk` as `app-release-apk`
       # using `actions/upload-artifact@v4`
-      - upload: `build/app/outputs/flutter-apk/app-release.apk` as `app-release-apk` using `actions/upload-artifact@v4`
+      - upload: build/app/outputs/flutter-apk/app-release.apk as app-release-apk using actions/upload-artifact@v4
       
