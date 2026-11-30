@@ -33,7 +33,7 @@ jobs:
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
       # (pass `--dart-define=API_BASE_URL=${{ vars.API_BASE_URL }}` if targeting a deployed backend)
-      - name: Build release apk (if deployed backend)
+      - name: Build release APK (if targeting deployed backend)
         if: vars.TARGET_ENV == 'deployed' && vars.API_BASE_URL != ''
         run: flutter build apk --release --dart-define=API_BASE_URL=${{ vars.API_BASE_URL }}
 
