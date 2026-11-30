@@ -21,9 +21,7 @@ class MyApp extends StatelessWidget {
       providers: [
         Provider.value(value: apiClient),
         // TODO: Register ChangeNotifierProvider creating AuthState(apiClient)
-        ChangeNotifierProvider(
-          create: (_) => AuthState(apiClient),
-        ),
+        ChangeNotifierProvider(create: (_) => AuthState(apiClient)),
       ],
       child: MaterialApp(
         title: 'My Portofolio',
@@ -46,12 +44,11 @@ class MyApp extends StatelessWidget {
           colorScheme: ColorScheme.fromSeed(
             seedColor: Colors.indigo,
             secondary: Colors.amber[700],
-          ), 
+          ),
           useMaterial3: true,
-        ), 
+        ),
         home: MyHomePage(),
-      )  
+      ),
     );
   }
 }
-

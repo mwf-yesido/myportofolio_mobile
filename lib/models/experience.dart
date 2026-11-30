@@ -3,12 +3,12 @@ import 'package:json_annotation/json_annotation.dart';
 part 'experience.g.dart';
 
 String _dateToJson(DateTime date) =>
-  '${date.year.toString().padLeft(4, '0')}-'
-  '${date.month.toString().padLeft(2, '0')}-'
-  '${date.day.toString().padLeft(2, '0')}';
+    '${date.year.toString().padLeft(4, '0')}-'
+    '${date.month.toString().padLeft(2, '0')}-'
+    '${date.day.toString().padLeft(2, '0')}';
 
 String? _nullableDateToJson(DateTime? date) =>
-  date == null ? null : _dateToJson(date);
+    date == null ? null : _dateToJson(date);
 
 /// Portfolio experience synchronized with the Django REST Framework API.
 @JsonSerializable(fieldRename: FieldRename.snake)
@@ -19,12 +19,12 @@ class Experience {
     required this.description,
     required this.category,
     this.thumbnail = '',
-    required this.started_at,
-    this.ended_at,
-    
+    required this.startedAt,
+    this.endedAt,
   });
 
-  factory Experience.fromJson(Map<String, dynamic> json) => _$ExperienceFromJson(json);
+  factory Experience.fromJson(Map<String, dynamic> json) =>
+      _$ExperienceFromJson(json);
 
   @JsonKey(includeToJson: false)
   final String? id;
@@ -36,10 +36,10 @@ class Experience {
   final String thumbnail;
 
   @JsonKey(toJson: _dateToJson)
-  final DateTime started_at;
+  final DateTime startedAt;
 
   @JsonKey(toJson: _nullableDateToJson)
-  final DateTime? ended_at;
+  final DateTime? endedAt;
 
   Map<String, dynamic> toJson() => _$ExperienceToJson(this);
 }

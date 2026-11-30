@@ -21,9 +21,9 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
   String _experienceName = "";
   String _description = "";
   String _category = "part-time"; // default
-  String _thumbnail= "";
-  DateTime? _started_at;
-  DateTime? _ended_at;
+  String _thumbnail = "";
+  DateTime? _startedAt;
+  DateTime? _endedAt;
 
   @override
   void dispose() {
@@ -40,8 +40,8 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
 
   Future<void> _pickDate({required bool isStart}) async {
     final initial = isStart
-        ? (_started_at ?? DateTime.now())
-        : (_ended_at ?? _started_at ?? DateTime.now());
+        ? (_startedAt ?? DateTime.now())
+        : (_endedAt ?? _startedAt ?? DateTime.now());
 
     final picked = await showDatePicker(
       context: context,
@@ -54,10 +54,10 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
 
     setState(() {
       if (isStart) {
-        _started_at = picked;
+        _startedAt = picked;
         _startedAtController.text = _formatDate(picked);
       } else {
-        _ended_at = picked;
+        _endedAt = picked;
         _endedAtController.text = _formatDate(picked);
       }
     });
@@ -85,7 +85,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
     final token = authState.token;
     if (token == null) return;
 
-    if (_started_at == null) return;
+    if (_startedAt == null) return;
 
     final newExperience = Experience(
       id: "0",
@@ -93,18 +93,17 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
       description: _description,
       category: _category,
       thumbnail: _thumbnail,
-      started_at: _started_at!,
-      ended_at: _ended_at
-
+      startedAt: _startedAt!,
+      endedAt: _endedAt,
     );
 
     setState(() => _isSubmitting = true);
 
     try {
       final created = await context.read<ApiClient>().createExperience(
-            newExperience,
-            token: token,
-          );
+        newExperience,
+        token: token,
+      );
 
       if (!mounted) return;
 
@@ -135,8 +134,8 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                     _description = "";
                     _category = "part-time";
                     _thumbnail = "";
-                    _started_at = null;
-                    _ended_at = null;
+                    _startedAt = null;
+                    _endedAt = null;
                     _startedAtController.clear();
                     _endedAtController.clear();
                   });
@@ -155,16 +154,16 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
         if (!mounted) return;
 
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Sesi berakhir. Silakan login ulang.'),
-          ),
+          const SnackBar(content: Text('Sesi berakhir. Silakan login ulang.')),
         );
         await ensureLoggedIn(context);
       } else {
         // 5b. Error API lainnya: tampilkan SnackBar
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Gagal menyimpan proyek (${e.statusCode}): ${e.message}'),
+            content: Text(
+              'Gagal menyimpan proyek (${e.statusCode}): ${e.message}',
+            ),
           ),
         );
       }
@@ -179,11 +178,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Center(
-          child: Text(
-            'Add Experience Form',
-          ),
-        ),
+        title: const Center(child: Text('Add Experience Form')),
         backgroundColor: Colors.indigo,
         foregroundColor: Colors.white,
       ),
@@ -257,10 +252,12 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                   ),
                   initialValue: _category,
                   items: _categories
-                      .map((category) => DropdownMenuItem(
-                            value: category.$1,
-                            child: Text(category.$2),
-                          ))
+                      .map(
+                        (category) => DropdownMenuItem(
+                          value: category.$1,
+                          child: Text(category.$2),
+                        ),
+                      )
                       .toList(),
                   onChanged: (String? newValue) {
                     setState(() {
@@ -300,10 +297,10 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                   ),
                   onTap: () => _pickDate(isStart: true),
                   validator: (_) =>
-                      _started_at == null ? 'Please select a start date' : null,
+                      _startedAt == null ? 'Please select a start date' : null,
                 ),
               ),
-              
+
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: TextFormField(
@@ -311,12 +308,12 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                   readOnly: true,
                   decoration: InputDecoration(
                     labelText: 'Ended At (Optional)',
-                    suffixIcon: _ended_at != null
+                    suffixIcon: _endedAt != null
                         ? IconButton(
                             icon: const Icon(Icons.clear),
                             onPressed: () {
                               setState(() {
-                                _ended_at = null;
+                                _endedAt = null;
                                 _endedAtController.clear();
                               });
                             },
@@ -327,29 +324,29 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                 ),
               ),
 
-            // === Tombol Simpan ===
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: ElevatedButton(
-                  style: ButtonStyle(
-                    backgroundColor: WidgetStateProperty.all(Colors.indigo),
-                  ),
-                  onPressed: _isSubmitting ? null : _submit,
-                  child: _isSubmitting
-                      ? const SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colors.white,
+              // === Tombol Simpan ===
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: ElevatedButton(
+                    style: ButtonStyle(
+                      backgroundColor: WidgetStateProperty.all(Colors.indigo),
+                    ),
+                    onPressed: _isSubmitting ? null : _submit,
+                    child: _isSubmitting
+                        ? const SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : const Text(
+                            "Save",
+                            style: TextStyle(color: Colors.white),
                           ),
-                        )
-                      : const Text(
-                          "Save",
-                          style: TextStyle(color: Colors.white),
-                        ),
                   ),
                 ),
               ),

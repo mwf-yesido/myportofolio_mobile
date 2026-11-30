@@ -5,10 +5,7 @@ import 'package:myportofolio_mobile/models/experience.dart';
 class ExperienceDetailScreen extends StatelessWidget {
   final Experience experience;
 
-  const ExperienceDetailScreen({
-    super.key,
-    required this.experience
-  });
+  const ExperienceDetailScreen({super.key, required this.experience});
 
   @override
   Widget build(BuildContext context) {
@@ -19,21 +16,18 @@ class ExperienceDetailScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           experience.title,
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
         backgroundColor: Theme.of(context).colorScheme.primary,
       ),
       drawer: const LeftDrawer(),
-      
+
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            if (experience.thumbnail.isNotEmpty) ... [
+            if (experience.thumbnail.isNotEmpty) ...[
               ClipRRect(
                 borderRadius: BorderRadius.circular(12),
                 child: Image.network(
@@ -72,10 +66,7 @@ class ExperienceDetailScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            Text(
-              experience.description,
-              style: theme.textTheme.bodyLarge,
-            ),
+            Text(experience.description, style: theme.textTheme.bodyLarge),
           ],
         ),
       ),

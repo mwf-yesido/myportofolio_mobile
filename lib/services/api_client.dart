@@ -49,10 +49,12 @@ class ApiClient {
     // Call _ensureSuccess(response), decode the JSON object, and return Project.fromJson(...)
     final response = await _client.post(
       _uri('/api/v1/experience/'),
-      headers: {'Accept': 'application/json',
-                'Content-Type': 'application/json; charset=UTF-8',
-                'Authorization': 'Token $token'},
-      body: jsonEncode(experience.toJson())
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json; charset=UTF-8',
+        'Authorization': 'Token $token',
+      },
+      body: jsonEncode(experience.toJson()),
     );
 
     _ensureSuccess(response);
@@ -67,7 +69,7 @@ class ApiClient {
     // Call _ensureSuccess(response) and return decoded['token'] as String.
     final response = await _client.post(
       _uri('/api/v1/auth/token/'),
-      body: {'username': username, 'password': password}
+      body: {'username': username, 'password': password},
     );
     _ensureSuccess(response);
 
@@ -80,7 +82,7 @@ class ApiClient {
     // and call _ensureSuccess(response).
     final response = await _client.post(
       _uri('/api/v1/auth/logout/'),
-      headers: {'Authorization': 'Token $token'}
+      headers: {'Authorization': 'Token $token'},
     );
     _ensureSuccess(response);
   }

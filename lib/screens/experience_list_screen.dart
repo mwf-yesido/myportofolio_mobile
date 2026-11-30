@@ -76,10 +76,10 @@ class _ExperienceListScreenState extends State<ExperienceListScreen> {
                   return SingleChildScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
                     child: ConstrainedBox(
-                      constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                      child: const Center(
-                        child: Text('No projects found.'),
+                      constraints: BoxConstraints(
+                        minHeight: constraints.maxHeight,
                       ),
+                      child: const Center(child: Text('No projects found.')),
                     ),
                   );
                 },
@@ -127,7 +127,8 @@ class _ExperienceListScreenState extends State<ExperienceListScreen> {
                     onTap: () {
                       Navigator.of(context).push(
                         MaterialPageRoute(
-                          builder: (_) => ExperienceDetailScreen(experience: experience),
+                          builder: (_) =>
+                              ExperienceDetailScreen(experience: experience),
                         ),
                       );
                     },
@@ -136,7 +137,6 @@ class _ExperienceListScreenState extends State<ExperienceListScreen> {
               },
             ),
           );
-
         },
       ),
     );

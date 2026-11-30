@@ -12,7 +12,7 @@ class MyHomePage extends StatelessWidget {
   final List<ItemHomepage> items = [
     ItemHomepage("Lihat Pengalaman", Icons.folder, Colors.teal),
     ItemHomepage("Tambah Pengalaman", Icons.add_circle, Colors.lightGreen),
-    ItemHomepage("Logout", Icons.logout,Color.fromARGB(255, 255, 47, 10)),
+    ItemHomepage("Logout", Icons.logout, Color.fromARGB(255, 255, 47, 10)),
   ];
 
   @override
@@ -23,10 +23,7 @@ class MyHomePage extends StatelessWidget {
       appBar: AppBar(
         title: const Text(
           'MyPortfolio',
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
         backgroundColor: Theme.of(context).colorScheme.primary,
       ),
@@ -106,10 +103,7 @@ class InfoCard extends StatelessWidget {
         // Menyusun teks title dan content secara vertikal.
         child: Column(
           children: [
-            Text(
-              title,
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
+            Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8.0),
             Text(content),
           ],

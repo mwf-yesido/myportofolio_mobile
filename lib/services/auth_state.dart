@@ -23,16 +23,13 @@ class AuthState extends ChangeNotifier {
     // TODO: Call _apiClient.logout(token: current) inside a try/on ApiException/finally block.
     // Always set _token = null and call notifyListeners() in finally,
     // even if the server request fails.
-    try{
+    try {
       _apiClient.logout(token: current);
-    }
-    on ApiException{
-      
-    }
-    finally{
+    } on ApiException {
+      // Ignore when clearing stored auth state fails.
+    } finally {
       _token = null;
       notifyListeners();
     }
-    
   }
 }

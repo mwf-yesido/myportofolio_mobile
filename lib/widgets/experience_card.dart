@@ -32,26 +32,32 @@ class ItemCard extends StatelessWidget {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
             ..showSnackBar(
-              SnackBar(content: Text("Kamu telah menekan tombol ${item.name}!"))
+              SnackBar(
+                content: Text("Kamu telah menekan tombol ${item.name}!"),
+              ),
             );
 
           if (item.name == "Tambah Pengalaman") {
             final loggedIn = await ensureLoggedIn(context);
             if (!loggedIn || !context.mounted) return;
-            
-            Navigator.push(context,
-              MaterialPageRoute(builder: (context) => const ExperienceFormPage()));
-          }
 
-          else if (item.name == "Logout") {
-            if(isLoggedIn){
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const ExperienceFormPage(),
+              ),
+            );
+          } else if (item.name == "Logout") {
+            if (isLoggedIn) {
               await context.read<AuthState>().logout();
             }
-          }
-
-          else if (item.name == "Lihat Pengalaman") {
-            Navigator.push(context,
-              MaterialPageRoute(builder: (context) => const ExperienceListScreen()));
+          } else if (item.name == "Lihat Pengalaman") {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const ExperienceListScreen(),
+              ),
+            );
           }
         },
         child: Container(
@@ -60,11 +66,7 @@ class ItemCard extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(
-                  item.icon,
-                  color: Colors.white,
-                  size: 30.0,
-                ),
+                Icon(item.icon, color: Colors.white, size: 30.0),
                 const Padding(padding: EdgeInsets.all(3)),
                 Text(
                   item.name,
