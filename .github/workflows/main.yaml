@@ -32,12 +32,19 @@ jobs:
       # and `flutter build apk --release`
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
-      - run: flutter build apk --release
       # (pass `--dart-define=API_BASE_URL=${{ vars.API_BASE_URL }}` if targeting a deployed backend)
-      - name: Build realeease apk (if deployed backend)
+      - name: Build release apk (if deployed backend)
         if: vars.TARGET_ENV == 'deployed' && vars.API_BASE_URL != ''
-        pass: --dart-define=API_BASE_URL=${{ vars.API_BASE_URL }}
+        run: flutter build apk --release --dart-define=API_BASE_URL=${{ vars.API_BASE_URL }}
+
+      - name: Build release APK (default)
+        if: vars.TARGET_ENV != 'deployed' || vars.API_BASE_URL == ''
+        run: flutter build apk --release
+
       # TODO: Upload `build/app/outputs/flutter-apk/app-release.apk` as `app-release-apk`
       # using `actions/upload-artifact@v4`
-      - upload: build/app/outputs/flutter-apk/app-release.apk as app-release-apk using actions/upload-artifact@v4
-      
+      - name: Upload app
+        uses: "actions/upload-artifact@v4"
+        with:
+          name: app-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
