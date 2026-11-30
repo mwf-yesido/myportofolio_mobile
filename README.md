@@ -1,3 +1,4 @@
+[![CI](https://github.com/mwf-yesido/myportofolio_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/mwf-yesido/myportofolio_mobile/actions/workflows/main.yaml)
 # myportofolio_mobile
 
 A new Flutter project.
@@ -30,3 +31,11 @@ samples, guidance on mobile development, and a full API reference.
 2. Scaffold membuat layout basic Material Structure yang dapat memiliki child seperti AppBar, Drawer, body, dll. AppBar menyimpan tempat dengan fixed height untuk beberapa tombol action atau tampilan biasa seperti title. Drawer akan menunjukkan layar yang dapat dibuka dengan tombol untuk navigasi.
 3. Karena ukuran terbatas, Form harus bisa memaksimalkan tempat yang diberikan. Padding memastikan ada jarak antara elemen dengan sisi-sisi app. Penggulir (ListView) dapat memaksimalkan layar dengan menampilkan pilihan dalam kotak kecil yang dapat di-scroll untuk dipilih.
 4. GlobalKey digunakan untuk menjaga dan membuka akses kepada state yang diinginkan. validator dipakai untuk memvalidasi input untuk memastikan input tidak kosong. validate() akan menjalankan seluruh field yang memiliki validator. Pada tombol save, validator akan memeriksa apakah ada field yang kosong dan required di form yang memiliki key tersebut.
+
+### Tugas 9
+1. Karena aplikasi pertama kebanyakan menggunakan snake_case, sedangkan flutter meminta penggunaan camelCase. Ini membuat `flutter analyze` menghasilkan output tanpa 'error'
+2. Agar flutter tidak mengirim ulang request HTTP setiap kali widget dibangun ulang
+3. Token lebih bagus digunakan dalam aplikasi mobile karena aplikasi mobile tidak menggunakan cookie browser. Token juga bersifat stateless jadi server tidak menyimpan state setiap pengguna. Namun Session masih digunakan karena lebih praktis di web yang menggunakan cookie
+4. very_good_workflows menjalankan build runner, dart format untuk memeriksa format dari kode, flutter analyze untuk memeriksa good practice, dan menjalankan pengujian seperti flutter test. berkas *.g.dart dimasukkan ke dalam .gitignore untuk mencegah duplikat karena akan dijalankan build runner yang membuat file tersebut.
+
+AI overview: pada tugas dan tutorial ini, saya beberapa kali menggunakan AI untuk mencari informasi yang tidak diberikan dalam tutorial, seperti input Date untuk startedAt dan endedAt, dan juga untuk memperbaiki error saat menghandle CI/CD
